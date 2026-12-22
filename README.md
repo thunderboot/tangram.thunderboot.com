@@ -8,6 +8,4 @@ The website of Tangram Mania. Static files with no build step, made for GitHub P
 - `privacy/`: the same text as `Store/privacypolicy.html` in the `tangram` repo. Change both.
 - `assets/screens/`: the App Store images from `Store/app-store/iphone`, scaled to 520 pixels wide.
 
-When the game is public on Google Play, fill in `PLAY_URL` at the top of `site.js`.
-
 To try it locally: `python -m http.server 8000` in this folder, then open http://localhost:8000/.

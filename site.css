@@ -96,7 +96,6 @@ a { color: inherit; text-underline-offset: .18em; }
 
 .stores { margin-top: 28px; display: flex; flex-direction: column; align-items: stretch; gap: 18px; }
 .stores .button { font-size: clamp(1.05rem, 5.4vw, 1.25rem); padding: 16px 18px; }
-.stores p { margin: 0; color: var(--muted); font-size: 1rem; }
 
 /* The puzzle */
 .puzzle { width: 100%; max-width: 440px; }

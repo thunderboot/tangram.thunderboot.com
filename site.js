@@ -2,9 +2,8 @@
 (function () {
   'use strict';
 
-  // An empty one hides its button. Fill in Google Play when the game is public there:
-  // https://play.google.com/store/apps/details?id=com.thunderboot.tangram
-  var PLAY_URL = '';
+  // An empty one hides its button.
+  var PLAY_URL = 'https://play.google.com/store/apps/details?id=com.thunderboot.tangram';
   var APP_STORE_URL = 'https://apps.apple.com/app/id6499522005';
 
   var TEXTS = {
@@ -12,7 +11,6 @@
       lead: 'Fit the pieces together until the board is full. 1,700 levels, from beginner to expert, and no timer.',
       app_store: 'Download on the App Store',
       google_play: 'Get it on Google Play',
-      play_soon: 'Coming to Google Play.',
       try_it: 'Try a level',
       start: 'Drag the pieces onto the board.',
       going: 'Fill the whole board.',
@@ -30,7 +28,6 @@
       lead: 'Passa ihop bitarna tills brädet är fullt. 1\u00a0700 nivåer, från nybörjare till expert, och ingen klocka.',
       app_store: 'Hämta i App Store',
       google_play: 'Ladda ned på Google Play',
-      play_soon: 'Kommer till Google Play.',
       try_it: 'Prova en nivå',
       start: 'Dra bitarna till brädet.',
       going: 'Fyll hela brädet.',
@@ -63,7 +60,6 @@
   $('app-store').href = APP_STORE_URL || '#';
   $('google-play').hidden = !PLAY_URL || ios;
   $('google-play').href = PLAY_URL || '#';
-  $('play-soon').hidden = !!PLAY_URL || ios;
 
   var level = 0, isSolved = false;
   var levels = TangramPuzzle.LEVELS.length;
