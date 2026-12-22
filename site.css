@@ -1,0 +1,164 @@
+/* The app's own look: its light and dark theme (Assets/Thunderboot/Editor/ThemeSetup.cs in the
+   tangram repo), Jost, and buttons and cards with a solid side under them. */
+@font-face { font-family: "Jost"; font-weight: 700; font-display: swap; src: url("/assets/fonts/jost-bold.woff2") format("woff2"); }
+@font-face { font-family: "Jost"; font-weight: 900; font-display: swap; src: url("/assets/fonts/jost-black.woff2") format("woff2"); }
+
+:root {
+  --background: #F4EEE2;
+  --ink: #1B1930;
+  --muted: #6B6478;
+  --surface: #FFFDF8;
+  --surface-side: #D9CEB8;
+  --accent: #FFC733;
+  --accent-side: #DE9A14;
+  --on-accent: #1B1930;
+  --board: #1F1C33;
+  --board-dot: #474272;
+  --track: #CFC6B6;
+  --focus: #2F5BF5;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #15132A;
+    --ink: #F6F0E4;
+    --muted: #A5A0BD;
+    --surface: #28254A;
+    --surface-side: #0E0C1E;
+    --accent: #FFCB45;
+    --accent-side: #C98A14;
+    --board: #0B0A17;
+    --board-dot: #34305E;
+    --track: #413C6B;
+    --focus: #87D8FF;
+    color-scheme: dark;
+  }
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--ink);
+  font-family: "Jost", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-weight: 700;
+  font-size: 19px;
+  line-height: 1.45;
+}
+
+a { color: inherit; text-underline-offset: .18em; }
+:focus-visible { outline: 4px solid var(--focus); outline-offset: 3px; border-radius: 12px; }
+[hidden] { display: none !important; }
+
+.wrap { width: 100%; max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+
+/* The logo: every A is a piece, as in the app. */
+.logo {
+  margin: 0;
+  font-weight: 900;
+  font-size: clamp(2.5rem, 16vw, 6.1rem);
+  line-height: .86;
+  letter-spacing: -.02em;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.logo .line { display: block; }
+.logo .line + .line { font-size: 1.26em; }
+.logo svg { height: .75em; width: .8em; margin: 0 -.015em; vertical-align: -.045em; overflow: visible; }
+.logo.small { display: inline-block; font-size: 2.6rem; }
+
+/* Hero */
+.hero { display: grid; grid-template-columns: minmax(0, 1fr); gap: 34px; padding-top: 40px; padding-bottom: 56px; justify-items: center; }
+.intro { width: 100%; max-width: 460px; text-align: center; }
+.lead { margin: 26px auto 0; max-width: 24em; font-size: 1.2rem; line-height: 1.4; }
+
+.button {
+  display: inline-block;
+  font: inherit;
+  font-weight: 900;
+  color: var(--ink);
+  background: var(--surface);
+  border: 0;
+  border-radius: 18px;
+  box-shadow: 0 6px 0 var(--surface-side);
+  padding: 12px 20px;
+  text-decoration: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.button:active { transform: translateY(4px); box-shadow: 0 2px 0 var(--surface-side); }
+.button.primary { color: var(--on-accent); background: var(--accent); box-shadow: 0 6px 0 var(--accent-side); }
+.button.primary:active { box-shadow: 0 2px 0 var(--accent-side); }
+
+.stores { margin-top: 28px; display: flex; flex-direction: column; align-items: stretch; gap: 18px; }
+.stores .button { font-size: clamp(1.05rem, 5.4vw, 1.25rem); padding: 16px 18px; }
+.stores p { margin: 0; color: var(--muted); font-size: 1rem; }
+
+/* The puzzle */
+.puzzle { width: 100%; max-width: 440px; }
+.puzzle-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; margin-bottom: 12px; }
+.puzzle-head h2 { margin: 0; font-size: 1.75rem; font-weight: 900; line-height: 1.1; }
+.count { text-align: right; font-size: .95rem; line-height: 1.2; color: var(--muted); white-space: nowrap; }
+.pips { display: flex; justify-content: flex-end; gap: 4px; margin-top: 5px; }
+.pips i { width: 14px; height: 12px; background: var(--track); clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+.pips i.on { background: var(--ink); }
+
+#game { display: block; width: 100%; height: auto; overflow: visible; user-select: none; -webkit-user-select: none; }
+#game .board { fill: var(--board); }
+#game .dot { fill: var(--board-dot); }
+#game .tray { fill: var(--surface); }
+#game .tray-side { fill: var(--surface-side); }
+#game .piece { cursor: grab; touch-action: none; outline: none; transition: transform .16s ease-out; }
+#game .piece.held { cursor: grabbing; transition: none; }
+#game .piece .hit { fill: transparent; stroke: transparent; stroke-width: 34; stroke-linejoin: round; }
+#game .piece.placed .hit { stroke-width: 0; }
+#game .piece .face { stroke: rgba(0, 0, 0, .22); stroke-width: 2; stroke-linejoin: round; }
+#game .piece .side { transform: translateY(9px); }
+#game .piece.placed .side { display: none; }
+#game .piece:focus-visible .face { stroke: var(--focus); stroke-width: 9; }
+#game.solved .piece { cursor: default; pointer-events: none; }
+#game.solved .shape { animation: hop .5s ease-in-out both; animation-delay: calc(var(--i) * 70ms); }
+@keyframes hop { 40% { transform: translateY(-26px); } }
+
+.puzzle-foot { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-top: 18px; min-height: 56px; }
+.puzzle-foot p { margin: 0; line-height: 1.3; }
+.puzzle-foot .button { flex: none; }
+
+/* Screenshots */
+.screens { list-style: none; margin: 0 auto; padding: 4px 20px 60px; max-width: 1160px; display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x proximity; scroll-padding: 20px; }
+.screens li { flex: 0 0 min(56vw, 230px); scroll-snap-align: start; }
+.screens img { display: block; width: 100%; height: auto; border-radius: 20px; }
+
+footer { padding: 0 20px 40px; text-align: center; color: var(--muted); font-size: 1rem; }
+footer a { margin: 0 8px; }
+footer p { margin: 0 0 8px; }
+
+/* Text pages */
+.page { max-width: 720px; padding-top: 36px; padding-bottom: 40px; }
+.card { margin-top: 28px; padding: 28px 24px 30px; background: var(--surface); border-radius: 26px; box-shadow: 0 8px 0 var(--surface-side); }
+.card h1 { margin: 0; font-size: 2rem; font-weight: 900; line-height: 1.15; }
+.card h2 { margin: 30px 0 6px; font-size: 1.3rem; font-weight: 900; line-height: 1.25; }
+.card p { margin: 10px 0; }
+.card .button { margin-top: 12px; }
+.prose { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-weight: 400; font-size: 17px; line-height: 1.6; overflow-wrap: break-word; }
+.prose h1, .prose h2 { font-family: "Jost", system-ui, sans-serif; }
+.prose .date { color: var(--muted); }
+.prose li { margin: 6px 0; }
+.prose ul { padding-left: 1.3em; }
+
+@media (min-width: 900px) {
+  .hero { grid-template-columns: minmax(0, 1fr) 440px; gap: 72px; align-items: center; padding-top: 56px; padding-bottom: 72px; }
+  .intro { max-width: none; text-align: left; }
+  .lead { margin-left: 0; font-size: 1.4rem; }
+  .stores { align-items: flex-start; }
+  .screens { display: grid; grid-template-columns: repeat(6, 1fr); overflow: visible; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #game .piece { transition: none; }
+  #game.solved .shape { animation: none; }
+}

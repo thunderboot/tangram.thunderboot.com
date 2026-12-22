@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tangram Mania</title>
+  <meta name="description" content="Fit the pieces together until the board is full. 1,700 levels, from beginner to expert, and no timer.">
+  <meta name="theme-color" content="#F4EEE2" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#15132A" media="(prefers-color-scheme: dark)">
+  <link rel="canonical" href="https://tangram.thunderboot.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Tangram Mania">
+  <meta property="og:title" content="Tangram Mania">
+  <meta property="og:description" content="Fit the pieces together until the board is full. 1,700 levels, from beginner to expert, and no timer.">
+  <meta property="og:url" content="https://tangram.thunderboot.com/">
+  <meta property="og:image" content="https://tangram.thunderboot.com/assets/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="The Tangram Mania logo beside a cat made of seven pieces">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="apple-itunes-app" content="app-id=6499522005">
+  <link rel="icon" href="/assets/favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="/site.css">
+</head>
+<body>
+  <main>
+    <div class="wrap hero">
+      <div class="intro">
+        <h1 class="logo" aria-label="Tangram Mania"><span class="line" aria-hidden="true">T<svg viewBox="0 0 80 75" aria-hidden="true"><path d="M40 6 74 69H6Z" fill="#C4352B" stroke="#C4352B" stroke-width="10" stroke-linejoin="round"/><path d="M40 6 74 61H6Z" fill="#FF5A47" stroke="#FF5A47" stroke-width="10" stroke-linejoin="round"/></svg>NGR<svg viewBox="0 0 80 75" aria-hidden="true"><path d="M40 6 74 69H6Z" fill="#2749CC" stroke="#2749CC" stroke-width="10" stroke-linejoin="round"/><path d="M40 6 74 61H6Z" fill="#396FF9" stroke="#396FF9" stroke-width="10" stroke-linejoin="round"/></svg>M</span><span class="line" aria-hidden="true">M<svg viewBox="0 0 80 75" aria-hidden="true"><path d="M40 6 74 69H6Z" fill="#DE9A14" stroke="#DE9A14" stroke-width="10" stroke-linejoin="round"/><path d="M40 6 74 61H6Z" fill="#FFC733" stroke="#FFC733" stroke-width="10" stroke-linejoin="round"/></svg>NI<svg viewBox="0 0 80 75" aria-hidden="true"><path d="M40 6 74 69H6Z" fill="#12857B" stroke="#12857B" stroke-width="10" stroke-linejoin="round"/><path d="M40 6 74 61H6Z" fill="#1FB3A6" stroke="#1FB3A6" stroke-width="10" stroke-linejoin="round"/></svg></span></h1>
+        <p class="lead" data-text="lead">Fit the pieces together until the board is full. 1,700 levels, from beginner to expert, and no timer.</p>
+        <div class="stores">
+          <a class="button primary" id="app-store" href="https://apps.apple.com/app/id6499522005" data-text="app_store">Download on the App Store</a>
+          <a class="button primary" id="google-play" href="#" data-text="google_play" hidden>Get it on Google Play</a>
+          <p id="play-soon" data-text="play_soon">Coming to Google Play.</p>
+        </div>
+      </div>
+
+      <!-- Needs JavaScript: site.js shows it. -->
+      <section class="puzzle" id="puzzle" aria-labelledby="puzzle-title" hidden>
+        <div class="puzzle-head">
+          <h2 id="puzzle-title" data-text="try_it">Try a level</h2>
+          <div class="count"><span id="count"></span><div class="pips" id="pips" aria-hidden="true"></div></div>
+        </div>
+        <svg id="game" role="group" aria-labelledby="puzzle-title" viewBox="0 0 640 938"></svg>
+        <div class="puzzle-foot">
+          <p id="status" role="status"></p>
+          <button class="button" id="action" type="button" hidden></button>
+        </div>
+      </section>
+    </div>
+
+    <ul class="screens">
+      <li><img src="/assets/screens/1-solve.webp" alt="Can you solve it? An Expert level with eight of thirteen pieces placed" width="520" height="1128" loading="lazy"></li>
+      <li><img src="/assets/screens/2-star.webp" alt="A star for every level" width="520" height="1128" loading="lazy"></li>
+      <li><img src="/assets/screens/3-worlds.webp" alt="From Beginner to Expert: the list of worlds" width="520" height="1128" loading="lazy"></li>
+      <li><img src="/assets/screens/4-levels.webp" alt="1700 levels" width="520" height="1128" loading="lazy"></li>
+      <li><img src="/assets/screens/5-calm.webp" alt="No timer. No rush." width="520" height="1128" loading="lazy"></li>
+      <li><img src="/assets/screens/6-dark.webp" alt="Light or dark: the same level in the dark theme" width="520" height="1128" loading="lazy"></li>
+    </ul>
+  </main>
+
+  <footer>
+    <p><a href="/privacy/" data-text="privacy">Privacy policy</a> <a href="mailto:support@thunderboot.com" data-text="support">Support</a></p>
+    <p><a href="https://thunderboot.com/">Thunderboot</a></p>
+  </footer>
+  <script src="/puzzle.js"></script>
+  <script src="/site.js"></script>
+</body>
+</html>
